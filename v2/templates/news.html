@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block header %}Actualités Financières 📰{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Header with refresh button -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h2
+                class="text-3xl font-bold text-white mb-2 underline decoration-indigo-500 decoration-4 underline-offset-8">
+                {{ _('Derniers Flashs') }}</h2>
+            <p class="text-slate-400">{{ _('Restez informé des derniers mouvements du marché') }}</p>
+        </div>
+        <button onclick="location.reload()"
+            class="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-sm transition-all text-white font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                <path d="M3 21v-5h5" />
+            </svg>
+            {{ _('Actualiser') }}
+        </button>
+    </div>
+
+    <!-- News Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for item in news %}
+        <div
+            class="group rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur-sm p-6 shadow-lg hover:border-indigo-500/50 transition-all duration-300 flex flex-col h-full hover:shadow-indigo-500/10 hover:-translate-y-1">
+            <div class="flex items-center justify-between mb-4">
+                <span
+                    class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider {{ 'bg-purple-500/20 text-purple-400' if item.category == 'Crypto' else 'bg-blue-500/20 text-blue-400' }}">
+                    {{ item.category }}
+                </span>
+                <span class="text-[11px] text-slate-500 font-medium">
+                    {{ item.source }}
+                </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-white mb-3 leading-tight group-hover:text-indigo-400 transition-colors">
+                {{ item.title }}
+            </h3>
+
+            <div class="mt-auto pt-4 border-t border-slate-800/50 flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 italic">
+                    {{ item.published }}
+                </span>
+                <a href="{{ item.link }}" target="_blank"
+                    class="text-indigo-400 hover:text-indigo-300 text-xs font-bold flex items-center gap-1.5 group/link">
+                    {{ _('Lire la suite') }}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                        class="transition-transform group-hover/link:translate-x-1">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-span-full py-20 text-center">
+            <div
+                class="w-16 h-16 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-500">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16L2 22Z" />
+                    <path d="M18 14h-8" />
+                    <path d="M15 18h-5" />
+                    <path d="M10 6h8v4h-8V6Z" />
+                </svg>
+            </div>
+            <p class="text-slate-500 font-medium">{{ _('Aucune actualité disponible pour le moment.') }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
